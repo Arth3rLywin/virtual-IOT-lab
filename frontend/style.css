@@ -326,6 +326,16 @@ html, body {
   opacity: 0.5;
 }
 
+.component-card.active-tool {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.component-card[data-type="wire"] {
+  cursor: pointer;
+}
+
 .component-preview {
   flex-shrink: 0;
   width: 56px;
@@ -493,6 +503,50 @@ html, body {
 .placed-component svg {
   display: block;
   pointer-events: none;
+}
+
+.component-label {
+  display: block;
+  margin-top: 2px;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* Wires */
+.wires-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.wire-line {
+  pointer-events: stroke;
+  cursor: pointer;
+}
+
+.wire-line.selected {
+  stroke: var(--accent) !important;
+  stroke-width: 5;
+  filter: drop-shadow(0 0 3px rgba(37, 99, 235, 0.45));
+}
+
+.wire-handle {
+  pointer-events: all;
+  cursor: grab;
+}
+
+.wire-preview {
+  pointer-events: none;
+  opacity: 0.75;
+  stroke-dasharray: 6 4;
 }
 
 /* ========== Right Sidebar ========== */
@@ -804,4 +858,85 @@ html, body {
 /* Selection highlight ring for canvas items */
 .selection-ring {
   pointer-events: none;
+}
+
+/* ========== Boards & pin terminals ========== */
+.placed-component.board-component {
+  z-index: 3;
+}
+
+.placed-component.board-component svg {
+  display: block;
+  filter: drop-shadow(0 4px 10px rgba(15, 23, 42, 0.18));
+}
+
+.pin-terminal-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.pin-terminal {
+  box-sizing: border-box;
+  background: transparent;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  cursor: crosshair;
+}
+
+.pin-terminal:hover {
+  background: rgba(37, 99, 235, 0.25);
+  border-color: var(--accent);
+}
+
+.pin-terminal.selected {
+  background: rgba(37, 99, 235, 0.4);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.35);
+}
+
+.cap-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 500;
+  padding: 1px 6px;
+  margin: 1px;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--font-mono);
+}
+
+.prop-note {
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+  background: var(--bg-app);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+}
+
+.pin-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+.pin-list-item {
+  font-size: 11px;
+  font-family: var(--font-mono);
+  padding: 3px 7px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-app);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.pin-list-item:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
 }
