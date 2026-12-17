@@ -213,6 +213,87 @@
     return def && def.category === 'board';
   }
 
+  // Breadboard geometry must match renderBreadboard SVG (450×220).
+  const BREADBOARD_LAYOUT = {
+    id: 'breadboard',
+    width: 450,
+    height: 220,
+    holeOriginX: 28,
+    holeSpacing: 13,
+    columns: 30,
+    // Terminal strips: 5-hole vertical groups per column
+    topStrip: { startY: 43, rows: 5, idPrefix: 'tt' },
+    bottomStrip: { startY: 125, rows: 5, idPrefix: 'tb' },
+    // Power rails (continuous node along the rail)
+    rails: [
+      { id: 'rail-tp', label: '+', y: 18, node: 'rail-tp' },
+      { id: 'rail-tn', label: '−', y: 30, node: 'rail-tn' },
+      { id: 'rail-bp', label: '+', y: 190, node: 'rail-bp' },
+      { id: 'rail-bn', label: '−', y: 202, node: 'rail-bn' }
+    ]
+  };
+
+  /** Build all connection holes once; includes electrical nodeId for future sim. */
+  function getBreadboardHoles() {
+    const L = BREADBOARD_LAYOUT;
+    const holes = [];
+
+    L.rails.forEach(rail => {
+      for (let c = 0; c < L.columns; c++) {
+        holes.push({
+          id: `${rail.id}-c${c}`,
+          x: L.holeOriginX + c * L.holeSpacing,
+          y: rail.y,
+          nodeId: rail.node,
+          group: 'rail',
+          railId: rail.id,
+          column: c
+        });
+      }
+    });
+
+    [L.topStrip, L.bottomStrip].forEach(strip => {
+      for (let r = 0; r < strip.rows; r++) {
+        for (let c = 0; c < L.columns; c++) {
+          holes.push({
+            id: `${strip.idPrefix}-r${r}-c${c}`,
+            x: L.holeOriginX + c * L.holeSpacing,
+            y: strip.startY + r * L.holeSpacing,
+            // Vertical 5-hole strip shares one node per column
+            nodeId: `${strip.idPrefix}-c${c}`,
+            group: 'terminal',
+            strip: strip.idPrefix,
+            row: r,
+            column: c
+          });
+        }
+      }
+    });
+
+    return holes;
+  }
+
+  const BREADBOARD_HOLES = getBreadboardHoles();
+  const BREADBOARD_HOLE_BY_ID = Object.fromEntries(
+    BREADBOARD_HOLES.map(h => [h.id, h])
+  );
+
+  function getBreadboardHoleWorldPosition(hole) {
+    const L = BREADBOARD_LAYOUT;
+    const cx = L.width / 2;
+    const cy = L.height / 2;
+    const lx = hole.x - cx;
+    const ly = hole.y - cy;
+    const rad = (state.breadboardRotation || 0) * Math.PI / 180;
+    const cos = Math.cos(rad);
+    const sin = Math.sin(rad);
+    return {
+      x: state.breadboardPos.x + cx + lx * cos - ly * sin,
+      y: state.breadboardPos.y + cy + lx * sin + ly * cos
+    };
+  }
+
+
   function clamp(value, min, max) {
     return Math.max(min, Math.min(max, value));
   }
@@ -264,6 +345,7 @@
     let best = null;
     let bestDist = maxDist;
 
+    // Microcontroller pins
     state.components.forEach(component => {
       if (!isBoard(component)) return;
       const def = getDef(component.type);
@@ -285,29 +367,55 @@
       });
     });
 
+    // Breadboard holes
+    if (state.hasBreadboard) {
+      BREADBOARD_HOLES.forEach(hole => {
+        const world = getBreadboardHoleWorldPosition(hole);
+        const dist = Math.hypot(point.x - world.x, point.y - world.y);
+        if (dist < bestDist) {
+          bestDist = dist;
+          best = {
+            componentId: 'breadboard',
+            pinId: hole.id,
+            x: world.x,
+            y: world.y,
+            hole
+          };
+        }
+      });
+    }
+
     return best;
   }
 
-  function updateAttachedWires(componentId) {
-    const component = getComponent(componentId);
-    if (!component || !isBoard(component)) return;
-
+  function resolveAttachmentWorldPosition(attach) {
+    if (!attach) return null;
+    if (attach.componentId === 'breadboard') {
+      const hole = BREADBOARD_HOLE_BY_ID[attach.pinId];
+      if (!hole || !state.hasBreadboard) return null;
+      return getBreadboardHoleWorldPosition(hole);
+    }
+    const component = getComponent(attach.componentId);
+    if (!component || !isBoard(component)) return null;
     const def = getDef(component.type);
-    if (!def) return;
+    if (!def) return null;
+    const pin = def.pins.find(p => p.id === attach.pinId);
+    if (!pin) return null;
+    return getPinWorldPosition(component, pin);
+  }
 
+  function updateAttachedWires(componentId) {
     state.wires.forEach(wire => {
       if (wire.startAttach && wire.startAttach.componentId === componentId) {
-        const pin = def.pins.find(p => p.id === wire.startAttach.pinId);
-        if (pin) {
-          const pos = getPinWorldPosition(component, pin);
+        const pos = resolveAttachmentWorldPosition(wire.startAttach);
+        if (pos) {
           wire.x1 = pos.x;
           wire.y1 = pos.y;
         }
       }
       if (wire.endAttach && wire.endAttach.componentId === componentId) {
-        const pin = def.pins.find(p => p.id === wire.endAttach.pinId);
-        if (pin) {
-          const pos = getPinWorldPosition(component, pin);
+        const pos = resolveAttachmentWorldPosition(wire.endAttach);
+        if (pos) {
           wire.x2 = pos.x;
           wire.y2 = pos.y;
         }
@@ -459,49 +567,113 @@
     breadboardHost.innerHTML = '';
     if (!state.hasBreadboard) return;
 
+    const L = BREADBOARD_LAYOUT;
     const board = document.createElement('div');
     board.id = 'breadboard';
     board.className = 'breadboard';
     board.style.left = `${state.breadboardPos.x}px`;
     board.style.top = `${state.breadboardPos.y}px`;
+    board.style.width = `${L.width}px`;
+    board.style.height = `${L.height}px`;
     board.style.transform = `rotate(${state.breadboardRotation}deg)`;
     board.style.transformOrigin = 'center center';
     board.style.zIndex = '2';
-    if (state.selectedId === 'breadboard') board.classList.add('selected');
+    if (state.selectedId === 'breadboard' && !state.selectedPin) {
+      board.classList.add('selected');
+    }
 
-    const holes = (rows, columns, startY) => {
-      let result = '';
-      for (let row = 0; row < rows; row++) {
-        for (let column = 0; column < columns; column++) {
-          const x = 28 + column * 13;
-          const y = startY + row * 13;
-          result += `<circle cx="${x}" cy="${y}" r="2.5" fill="#64748b" stroke="#cbd5e1" stroke-width="0.7"/>`;
-        }
-      }
-      return result;
-    };
+    const holeCircles = BREADBOARD_HOLES.map(h => {
+      const isRail = h.group === 'rail';
+      const fill = isRail
+        ? (h.railId.includes('p') || h.nodeId.endsWith('-tp') || h.nodeId.endsWith('-bp')
+          ? '#f87171' : '#60a5fa')
+        : '#64748b';
+      return `<circle class="bb-hole-mark" data-hole-id="${h.id}" cx="${h.x}" cy="${h.y}" r="2.5" fill="${fill}" stroke="#cbd5e1" stroke-width="0.7"/>`;
+    }).join('');
 
     board.innerHTML = `
-      <svg width="450" height="220" viewBox="0 0 450 220" xmlns="http://www.w3.org/2000/svg">
-        <rect x="1" y="1" width="448" height="218" rx="9" fill="#f8fafc" stroke="#94a3b8"/>
-        <rect x="12" y="12" width="426" height="12" rx="3" fill="#fee2e2"/>
-        <rect x="12" y="196" width="426" height="12" rx="3" fill="#dbeafe"/>
-        <path d="M20 18 H430" stroke="#ef4444" stroke-width="1.5"/>
-        <path d="M20 202 H430" stroke="#2563eb" stroke-width="1.5"/>
+      <svg width="${L.width}" height="${L.height}" viewBox="0 0 ${L.width} ${L.height}" xmlns="http://www.w3.org/2000/svg">
+        <rect x="1" y="1" width="${L.width - 2}" height="${L.height - 2}" rx="9" fill="#f8fafc" stroke="#94a3b8"/>
+        <rect x="12" y="12" width="${L.width - 24}" height="12" rx="3" fill="#fee2e2"/>
+        <rect x="12" y="${L.height - 24}" width="${L.width - 24}" height="12" rx="3" fill="#dbeafe"/>
+        <path d="M20 18 H${L.width - 20}" stroke="#ef4444" stroke-width="1.5"/>
+        <path d="M20 ${L.height - 18} H${L.width - 20}" stroke="#2563eb" stroke-width="1.5"/>
         <text x="16" y="16" font-size="9" fill="#dc2626">+</text>
-        <text x="16" y="207" font-size="9" fill="#2563eb">−</text>
-        ${holes(5, 30, 43)}
-        <rect x="12" y="104" width="426" height="12" fill="#e2e8f0"/>
-        ${holes(5, 30, 125)}
-        <rect x="12" y="27" width="426" height="166" fill="none" stroke="#cbd5e1" stroke-dasharray="3 3" opacity="0.5"/>
+        <text x="16" y="${L.height - 13}" font-size="9" fill="#2563eb">−</text>
+        <rect x="12" y="104" width="${L.width - 24}" height="12" fill="#e2e8f0"/>
+        <rect x="12" y="27" width="${L.width - 24}" height="166" fill="none" stroke="#cbd5e1" stroke-dasharray="3 3" opacity="0.5"/>
+        ${holeCircles}
       </svg>
     `;
 
+    // Interactive hit targets for wire attach / selection
+    const pinLayer = document.createElement('div');
+    pinLayer.className = 'pin-terminal-layer bb-hole-layer';
+    pinLayer.style.cssText = `position:absolute;left:0;top:0;width:${L.width}px;height:${L.height}px;pointer-events:none;`;
+
+    BREADBOARD_HOLES.forEach(hole => {
+      const terminal = document.createElement('button');
+      terminal.type = 'button';
+      terminal.className = 'pin-terminal bb-hole-terminal';
+      terminal.dataset.componentId = 'breadboard';
+      terminal.dataset.pinId = hole.id;
+      terminal.title = `${hole.id} · node ${hole.nodeId}`;
+      terminal.style.cssText = `
+        position:absolute;
+        left:${hole.x - 6}px;
+        top:${hole.y - 6}px;
+        width:12px;
+        height:12px;
+        border-radius:50%;
+        border:2px solid transparent;
+        background:transparent;
+        padding:0;
+        pointer-events:auto;
+        cursor:crosshair;
+        z-index:4;
+      `;
+
+      if (
+        state.selectedPin &&
+        state.selectedPin.componentId === 'breadboard' &&
+        state.selectedPin.pinId === hole.id
+      ) {
+        terminal.classList.add('selected');
+      }
+
+      terminal.addEventListener('pointerdown', event => {
+        event.preventDefault();
+        event.stopPropagation();
+
+        const world = getBreadboardHoleWorldPosition(hole);
+
+        if (state.activeTool === 'wire') {
+          if (!pointerOperation || pointerOperation.type !== 'drawing-wire') {
+            startWireDrawingAt(world, {
+              componentId: 'breadboard',
+              pinId: hole.id
+            });
+          }
+          return;
+        }
+
+        setSelection('breadboard', {
+          componentId: 'breadboard',
+          pinId: hole.id
+        });
+      });
+
+      pinLayer.appendChild(terminal);
+    });
+
+    board.appendChild(pinLayer);
+
     board.addEventListener('pointerdown', event => {
       if (state.activeTool === 'wire') return;
+      if (event.target.closest('.bb-hole-terminal')) return;
       event.preventDefault();
       event.stopPropagation();
-      setSelection('breadboard');
+      setSelection('breadboard', null);
       pointerOperation = {
         type: 'breadboard',
         startX: event.clientX,
@@ -809,7 +981,18 @@
     input.className = 'prop-input';
     input.type = type;
     input.value = value;
+
+    // Live preview while typing / dragging the color picker — no history yet.
     input.addEventListener('input', () => onChange(input.value));
+
+    // Commit one history entry when editing finishes (blur for text, commit for color).
+    input.addEventListener('change', () => {
+      onChange(input.value);
+      if (input.value !== value) {
+        pushHistory();
+      }
+    });
+
     row.append(label, input);
     group.appendChild(row);
     propertiesContent.appendChild(group);
@@ -848,6 +1031,8 @@
         state.breadboardRotation = rotation;
         const board = $('#breadboard');
         if (board) board.style.transform = `rotate(${rotation}deg)`;
+        updateAttachedWires('breadboard');
+        renderWires();
       } else {
         const element = document.querySelector(`[data-id="${object.id}"]`);
         if (element) element.style.transform = `rotate(${rotation}deg)`;
@@ -859,7 +1044,8 @@
     });
 
     slider.addEventListener('change', () => {
-      if (!isBreadboard && isBoard(object)) updateAttachedWires(object.id);
+      if (isBreadboard) updateAttachedWires('breadboard');
+      else if (isBoard(object)) updateAttachedWires(object.id);
       pushHistory();
       renderAll();
     });
@@ -877,8 +1063,45 @@
   function updateProperties() {
     propertiesContent.innerHTML = '';
 
-    // Pin selection
+    // Pin / hole selection
     if (state.selectedPin) {
+      // Breadboard hole
+      if (state.selectedPin.componentId === 'breadboard') {
+        const hole = BREADBOARD_HOLE_BY_ID[state.selectedPin.pinId];
+        if (hole) {
+          const title = document.createElement('div');
+          title.className = 'prop-group-title';
+          title.textContent = `Hole — ${hole.id}`;
+          propertiesContent.appendChild(title);
+          addStaticRow('Board', 'Breadboard');
+          addStaticRow('Hole ID', escapeHTML(hole.id));
+          addStaticRow('Group', escapeHTML(hole.group));
+          addStaticRow('Node', escapeHTML(hole.nodeId));
+          if (hole.column !== undefined) {
+            addStaticRow('Column', String(hole.column + 1));
+          }
+          if (hole.row !== undefined) {
+            addStaticRow('Row', String(hole.row + 1));
+          }
+          const connected = state.wires.some(
+            w =>
+              (w.startAttach &&
+                w.startAttach.componentId === 'breadboard' &&
+                w.startAttach.pinId === hole.id) ||
+              (w.endAttach &&
+                w.endAttach.componentId === 'breadboard' &&
+                w.endAttach.pinId === hole.id)
+          );
+          addStaticRow(
+            'Connection',
+            connected
+              ? '<span class="status-badge connected"><span class="dot"></span> Wired</span>'
+              : '<span class="status-badge disconnected"><span class="dot"></span> Open</span>'
+          );
+          return;
+        }
+      }
+
       const component = getComponent(state.selectedPin.componentId);
       const def = component && getDef(component.type);
       const pin = def && def.pins.find(p => p.id === state.selectedPin.pinId);
@@ -1035,6 +1258,7 @@
   function rotateSelected() {
     if (state.selectedId === 'breadboard') {
       state.breadboardRotation = (state.breadboardRotation + 90) % 360;
+      updateAttachedWires('breadboard');
     } else {
       const component = getComponent(state.selectedId);
       if (!component) return;
@@ -1051,6 +1275,11 @@
 
     if (state.selectedId === 'breadboard') {
       state.hasBreadboard = false;
+      state.wires = state.wires.filter(wire => {
+        if (wire.startAttach && wire.startAttach.componentId === 'breadboard') return false;
+        if (wire.endAttach && wire.endAttach.componentId === 'breadboard') return false;
+        return true;
+      });
     } else {
       const id = state.selectedId;
       state.components = state.components.filter(c => c.id !== id);
@@ -1140,6 +1369,8 @@
         board.style.left = `${state.breadboardPos.x}px`;
         board.style.top = `${state.breadboardPos.y}px`;
       }
+      updateAttachedWires('breadboard');
+      renderWires();
       operation.moved = true;
     }
   });
