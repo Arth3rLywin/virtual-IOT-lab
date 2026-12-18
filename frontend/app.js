@@ -61,6 +61,208 @@
     },
 
     /**
+     * DHT11 — common 3-pin blue module (VCC, DATA, GND).
+     * Visual only; no sensor readings or electrical simulation.
+     */
+    dht11: {
+      category: 'sensor',
+      name: 'DHT11 Temperature & Humidity Sensor',
+      model: 'DHT11 Module (3-pin)',
+      sensorType: 'DHT11',
+      voltage: '3.3V – 5V',
+      measurements: 'Temperature (°C), Relative Humidity (%)',
+      width: 72,
+      height: 100,
+      bodyColor: '#3b82f6',
+      pins: [
+        {
+          id: 'VCC',
+          label: 'VCC',
+          x: 18,
+          y: 92,
+          side: 'bottom',
+          capabilities: ['power_5v', 'power_3v3'],
+          notes: 'Supply 3.3V–5V DC.'
+        },
+        {
+          id: 'DATA',
+          label: 'DATA',
+          x: 36,
+          y: 92,
+          side: 'bottom',
+          capabilities: ['digital'],
+          notes: 'Single-wire digital data. Often needs a pull-up resistor on real hardware.'
+        },
+        {
+          id: 'GND',
+          label: 'GND',
+          x: 54,
+          y: 92,
+          side: 'bottom',
+          capabilities: ['gnd'],
+          notes: 'Ground.'
+        }
+      ]
+    },
+
+    /**
+     * Capacitive soil moisture sensor — 3-pin module (VCC, GND, AOUT).
+     * Visual only; no moisture simulation.
+     */
+    'soil-moisture': {
+      category: 'sensor',
+      name: 'Soil Moisture Sensor',
+      model: 'Capacitive Soil Moisture Sensor',
+      sensorType: 'Capacitive soil moisture',
+      voltage: '3.3V – 5V',
+      measurements: 'Relative soil moisture (analog)',
+      output: 'Analog',
+      width: 64,
+      height: 160,
+      bodyColor: '#166534',
+      pins: [
+        {
+          id: 'VCC',
+          label: 'VCC',
+          x: 16,
+          y: 14,
+          side: 'top',
+          capabilities: ['power_5v', 'power_3v3'],
+          notes: 'Supply 3.3V–5V DC.'
+        },
+        {
+          id: 'GND',
+          label: 'GND',
+          x: 32,
+          y: 14,
+          side: 'top',
+          capabilities: ['gnd'],
+          notes: 'Ground.'
+        },
+        {
+          id: 'AOUT',
+          label: 'AOUT',
+          x: 48,
+          y: 14,
+          side: 'top',
+          capabilities: ['analog'],
+          notes: 'Analog output. Higher voltage typically means drier soil (module-dependent).'
+        }
+      ]
+    },
+
+    /**
+     * HC-SR04 ultrasonic distance module — 4-pin (VCC, TRIG, ECHO, GND).
+     * Common blue PCB with dual transducers. 5V.
+     */
+    'hc-sr04': {
+      category: 'sensor',
+      name: 'HC-SR04 Ultrasonic Sensor',
+      model: 'HC-SR04',
+      sensorType: 'Ultrasonic distance',
+      voltage: '5V',
+      measurements: 'Distance (cm)',
+      output: 'Digital pulse (ECHO)',
+      width: 96,
+      height: 72,
+      bodyColor: '#1d4ed8',
+      pins: [
+        { id: 'VCC',  label: 'VCC',  x: 18, y: 64, side: 'bottom', capabilities: ['power_5v'], notes: '5V supply (typical).' },
+        { id: 'TRIG', label: 'TRIG', x: 38, y: 64, side: 'bottom', capabilities: ['digital'], notes: 'Trigger input (10µs pulse starts ranging).' },
+        { id: 'ECHO', label: 'ECHO', x: 58, y: 64, side: 'bottom', capabilities: ['digital'], notes: 'Echo output pulse width proportional to distance.' },
+        { id: 'GND',  label: 'GND',  x: 78, y: 64, side: 'bottom', capabilities: ['gnd'], notes: 'Ground.' }
+      ]
+    },
+
+    /**
+     * LDR — bare 2-terminal photoresistor (GL55xx style).
+     * Not a breakout module; two legs only.
+     */
+    ldr: {
+      category: 'sensor',
+      name: 'LDR (Photoresistor)',
+      model: 'GL55xx-style LDR',
+      sensorType: 'Light dependent resistor',
+      voltage: 'Passive (use with divider)',
+      measurements: 'Light intensity (resistance)',
+      output: 'Resistance (analog via divider)',
+      width: 48,
+      height: 64,
+      bodyColor: '#fef3c7',
+      pins: [
+        { id: 'A', label: 'A', x: 16, y: 58, side: 'bottom', capabilities: ['analog'], notes: 'Terminal A. Passive device — use a voltage divider for MCU analog input.' },
+        { id: 'B', label: 'B', x: 32, y: 58, side: 'bottom', capabilities: ['analog'], notes: 'Terminal B.' }
+      ]
+    },
+
+    /**
+     * HC-SR501 PIR motion sensor — 3-pin module with Fresnel lens.
+     */
+    'hc-sr501': {
+      category: 'sensor',
+      name: 'HC-SR501 PIR Motion Sensor',
+      model: 'HC-SR501',
+      sensorType: 'PIR motion',
+      voltage: '5V',
+      measurements: 'Motion detection (digital)',
+      output: 'Digital HIGH/LOW',
+      width: 72,
+      height: 88,
+      bodyColor: '#e2e8f0',
+      pins: [
+        { id: 'VCC', label: 'VCC', x: 18, y: 80, side: 'bottom', capabilities: ['power_5v'], notes: 'Typically 5V (4.5–12V module range on many boards).' },
+        { id: 'OUT', label: 'OUT', x: 36, y: 80, side: 'bottom', capabilities: ['digital'], notes: 'Digital motion output.' },
+        { id: 'GND', label: 'GND', x: 54, y: 80, side: 'bottom', capabilities: ['gnd'], notes: 'Ground.' }
+      ]
+    },
+
+    /**
+     * IR obstacle avoidance module — 3-pin (VCC, GND, OUT).
+     * Common KY-032 / similar style with IR LED + photodiode.
+     */
+    'ir-obstacle': {
+      category: 'sensor',
+      name: 'IR Obstacle Avoidance Sensor',
+      model: 'IR obstacle module (3-pin)',
+      sensorType: 'Infrared proximity',
+      voltage: '3.3V – 5V',
+      measurements: 'Obstacle detection (digital)',
+      output: 'Digital OUT',
+      width: 72,
+      height: 56,
+      bodyColor: '#0f172a',
+      pins: [
+        { id: 'VCC', label: 'VCC', x: 16, y: 48, side: 'bottom', capabilities: ['power_5v', 'power_3v3'], notes: '3.3V–5V supply.' },
+        { id: 'GND', label: 'GND', x: 36, y: 48, side: 'bottom', capabilities: ['gnd'], notes: 'Ground.' },
+        { id: 'OUT', label: 'OUT', x: 56, y: 48, side: 'bottom', capabilities: ['digital'], notes: 'Digital obstacle output (polarity module-dependent).' }
+      ]
+    },
+
+    /**
+     * BMP280 breakout — I2C 4-pin (VCC, GND, SCL, SDA).
+     * Many modules are 3.3V logic; some boards have regulators.
+     */
+    bmp280: {
+      category: 'sensor',
+      name: 'BMP280 Pressure Sensor',
+      model: 'BMP280 breakout',
+      sensorType: 'Barometric pressure + temperature',
+      voltage: '3.3V',
+      measurements: 'Atmospheric pressure and temperature',
+      output: 'I2C (SCL/SDA)',
+      width: 64,
+      height: 48,
+      bodyColor: '#1e293b',
+      pins: [
+        { id: 'VCC', label: 'VCC', x: 10,  y: 40, side: 'bottom', capabilities: ['power_3v3'], notes: 'Typically 3.3V. Confirm your breakout accepts 5V before wiring.' },
+        { id: 'GND', label: 'GND', x: 24,  y: 40, side: 'bottom', capabilities: ['gnd'], notes: 'Ground.' },
+        { id: 'SCL', label: 'SCL', x: 38,  y: 40, side: 'bottom', capabilities: ['i2c_scl', 'digital'], notes: 'I2C clock.' },
+        { id: 'SDA', label: 'SDA', x: 52,  y: 40, side: 'bottom', capabilities: ['i2c_sda', 'digital'], notes: 'I2C data.' }
+      ]
+    },
+
+
+    /**
      * Arduino Uno R3 — physical header layout (USB / DC jack on the left).
      * Digital header along the top edge (D0 near USB → D13 toward the right).
      * Power header bottom-left; analog header bottom-right.
@@ -213,7 +415,15 @@
     return def && def.category === 'board';
   }
 
+  /** True when a placed component exposes connectable pins in its definition. */
+  function hasPins(component) {
+    const def = getDef(component.type);
+    return !!(def && Array.isArray(def.pins) && def.pins.length);
+  }
+
   // Breadboard geometry must match renderBreadboard SVG (450×220).
+  // Only terminal-strip holes are connection points — decorative power-rail
+  // lines are NOT terminals unless explicitly added as holes here.
   const BREADBOARD_LAYOUT = {
     id: 'breadboard',
     width: 450,
@@ -221,48 +431,34 @@
     holeOriginX: 28,
     holeSpacing: 13,
     columns: 30,
-    // Terminal strips: 5-hole vertical groups per column
-    topStrip: { startY: 43, rows: 5, idPrefix: 'tt' },
-    bottomStrip: { startY: 125, rows: 5, idPrefix: 'tb' },
-    // Power rails (continuous node along the rail)
-    rails: [
-      { id: 'rail-tp', label: '+', y: 18, node: 'rail-tp' },
-      { id: 'rail-tn', label: '−', y: 30, node: 'rail-tn' },
-      { id: 'rail-bp', label: '+', y: 190, node: 'rail-bp' },
-      { id: 'rail-bn', label: '−', y: 202, node: 'rail-bn' }
+    // Two terminal strips matching the existing SVG hole grid
+    strips: [
+      { id: 'top', startY: 43, rows: 5 },
+      { id: 'bottom', startY: 125, rows: 5 }
     ]
   };
 
-  /** Build all connection holes once; includes electrical nodeId for future sim. */
+  /** Snap radius in workspace units for pins and breadboard holes. */
+  const SNAP_DISTANCE = 14;
+
+  /**
+   * Build connection holes from layout (row/column based IDs).
+   * ID format: bb-{strip}-r{row}-c{col}  e.g. bb-top-r0-c12
+   * nodeId groups the vertical 5-hole column for future electrical use.
+   */
   function getBreadboardHoles() {
     const L = BREADBOARD_LAYOUT;
     const holes = [];
 
-    L.rails.forEach(rail => {
-      for (let c = 0; c < L.columns; c++) {
-        holes.push({
-          id: `${rail.id}-c${c}`,
-          x: L.holeOriginX + c * L.holeSpacing,
-          y: rail.y,
-          nodeId: rail.node,
-          group: 'rail',
-          railId: rail.id,
-          column: c
-        });
-      }
-    });
-
-    [L.topStrip, L.bottomStrip].forEach(strip => {
+    L.strips.forEach(strip => {
       for (let r = 0; r < strip.rows; r++) {
         for (let c = 0; c < L.columns; c++) {
           holes.push({
-            id: `${strip.idPrefix}-r${r}-c${c}`,
+            id: `bb-${strip.id}-r${r}-c${c}`,
             x: L.holeOriginX + c * L.holeSpacing,
             y: strip.startY + r * L.holeSpacing,
-            // Vertical 5-hole strip shares one node per column
-            nodeId: `${strip.idPrefix}-c${c}`,
-            group: 'terminal',
-            strip: strip.idPrefix,
+            nodeId: `bb-${strip.id}-c${c}`,
+            strip: strip.id,
             row: r,
             column: c
           });
@@ -341,13 +537,13 @@
     };
   }
 
-  function findNearestPin(point, maxDist = 14) {
+  function findNearestPin(point, maxDist = SNAP_DISTANCE) {
     let best = null;
     let bestDist = maxDist;
 
-    // Microcontroller pins
+    // Board / sensor pins from COMPONENT_DEFS
     state.components.forEach(component => {
-      if (!isBoard(component)) return;
+      if (!hasPins(component)) return;
       const def = getDef(component.type);
       if (!def || !def.pins) return;
 
@@ -396,7 +592,7 @@
       return getBreadboardHoleWorldPosition(hole);
     }
     const component = getComponent(attach.componentId);
-    if (!component || !isBoard(component)) return null;
+    if (!component || !hasPins(component)) return null;
     const def = getDef(component.type);
     if (!def) return null;
     const pin = def.pins.find(p => p.id === attach.pinId);
@@ -582,14 +778,9 @@
       board.classList.add('selected');
     }
 
-    const holeCircles = BREADBOARD_HOLES.map(h => {
-      const isRail = h.group === 'rail';
-      const fill = isRail
-        ? (h.railId.includes('p') || h.nodeId.endsWith('-tp') || h.nodeId.endsWith('-bp')
-          ? '#f87171' : '#60a5fa')
-        : '#64748b';
-      return `<circle class="bb-hole-mark" data-hole-id="${h.id}" cx="${h.x}" cy="${h.y}" r="2.5" fill="${fill}" stroke="#cbd5e1" stroke-width="0.7"/>`;
-    }).join('');
+    const holeCircles = BREADBOARD_HOLES.map(h =>
+      `<circle class="bb-hole-mark" data-hole-id="${h.id}" cx="${h.x}" cy="${h.y}" r="2.5" fill="#64748b" stroke="#cbd5e1" stroke-width="0.7"/>`
+    ).join('');
 
     board.innerHTML = `
       <svg width="${L.width}" height="${L.height}" viewBox="0 0 ${L.width} ${L.height}" xmlns="http://www.w3.org/2000/svg">
@@ -743,6 +934,290 @@
     `;
   }
 
+  function renderDht11SVG(def) {
+    const w = def.width;
+    const h = def.height;
+    return `
+      <svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">
+        <!-- Module PCB base -->
+        <rect x="8" y="4" width="56" height="78" rx="4" fill="#1e3a5f" stroke="#0f172a" stroke-width="1"/>
+        <!-- Blue sensor housing -->
+        <rect x="14" y="10" width="44" height="52" rx="3" fill="#3b82f6" stroke="#1d4ed8" stroke-width="1.2"/>
+        <!-- Ventilation grille -->
+        <g fill="none" stroke="#93c5fd" stroke-width="1.2" stroke-linecap="round">
+          <line x1="20" y1="18" x2="52" y2="18"/>
+          <line x1="20" y1="24" x2="52" y2="24"/>
+          <line x1="20" y1="30" x2="52" y2="30"/>
+          <line x1="20" y1="36" x2="52" y2="36"/>
+          <line x1="20" y1="42" x2="52" y2="42"/>
+          <line x1="20" y1="48" x2="52" y2="48"/>
+        </g>
+        <rect x="18" y="16" width="36" height="36" rx="2" fill="none" stroke="#bfdbfe" stroke-width="0.8" opacity="0.7"/>
+        <!-- Label -->
+        <text x="36" y="70" text-anchor="middle" fill="#e2e8f0" font-size="8"
+          font-family="Inter, sans-serif" font-weight="600">DHT11</text>
+        <!-- Pin legs -->
+        <line x1="18" y1="82" x2="18" y2="92" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round"/>
+        <line x1="36" y1="82" x2="36" y2="92" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round"/>
+        <line x1="54" y1="82" x2="54" y2="92" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round"/>
+        <!-- Pin pads -->
+        <circle cx="18" cy="92" r="3.5" fill="#f8fafc" stroke="#64748b" stroke-width="1"/>
+        <circle cx="36" cy="92" r="3.5" fill="#f8fafc" stroke="#64748b" stroke-width="1"/>
+        <circle cx="54" cy="92" r="3.5" fill="#f8fafc" stroke="#64748b" stroke-width="1"/>
+        <!-- Pin labels -->
+        <text x="18" y="88" text-anchor="middle" fill="#94a3b8" font-size="6" font-family="JetBrains Mono, monospace">VCC</text>
+        <text x="36" y="88" text-anchor="middle" fill="#94a3b8" font-size="6" font-family="JetBrains Mono, monospace">DATA</text>
+        <text x="54" y="88" text-anchor="middle" fill="#94a3b8" font-size="6" font-family="JetBrains Mono, monospace">GND</text>
+      </svg>
+    `;
+  }
+
+  function renderSoilMoistureSVG(def) {
+    const w = def.width;
+    const h = def.height;
+    return `
+      <svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">
+        <!-- Pin pads (top) -->
+        <line x1="16" y1="20" x2="16" y2="14" stroke="#94a3b8" stroke-width="2.4" stroke-linecap="round"/>
+        <line x1="32" y1="20" x2="32" y2="14" stroke="#94a3b8" stroke-width="2.4" stroke-linecap="round"/>
+        <line x1="48" y1="20" x2="48" y2="14" stroke="#94a3b8" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="16" cy="14" r="4" fill="#f8fafc" stroke="#475569" stroke-width="1.2"/>
+        <circle cx="32" cy="14" r="4" fill="#f8fafc" stroke="#475569" stroke-width="1.2"/>
+        <circle cx="48" cy="14" r="4" fill="#f8fafc" stroke="#475569" stroke-width="1.2"/>
+        <text x="16" y="9" text-anchor="middle" fill="#64748b" font-size="6"
+          font-family="JetBrains Mono, monospace">VCC</text>
+        <text x="32" y="9" text-anchor="middle" fill="#64748b" font-size="6"
+          font-family="JetBrains Mono, monospace">GND</text>
+        <text x="48" y="9" text-anchor="middle" fill="#64748b" font-size="6"
+          font-family="JetBrains Mono, monospace">AOUT</text>
+
+        <!-- PCB -->
+        <rect x="6" y="20" width="52" height="48" rx="4" fill="#166534" stroke="#14532d" stroke-width="1.4"/>
+        <rect x="10" y="26" width="18" height="14" rx="2" fill="#22c55e" opacity="0.4"/>
+        <rect x="32" y="28" width="20" height="12" rx="1.5" fill="#0f172a" opacity="0.5"/>
+        <circle cx="42" cy="34" r="3" fill="#fbbf24" stroke="#b45309" stroke-width="0.8"/>
+        <circle cx="14" cy="48" r="1.6" fill="#86efac"/>
+        <circle cx="22" cy="48" r="1.6" fill="#86efac"/>
+        <text x="32" y="58" text-anchor="middle" fill="#dcfce7" font-size="8"
+          font-family="Inter, sans-serif" font-weight="700">SOIL</text>
+
+        <!-- Neck -->
+        <rect x="14" y="66" width="36" height="8" rx="1.5" fill="#15803d" stroke="#14532d" stroke-width="1"/>
+
+        <!-- Dual capacitive probes -->
+        <path d="M14 74 L14 152 Q14 156 18 156 L24 156 Q28 156 28 152 L28 74 Z"
+          fill="#d6d3d1" stroke="#78716c" stroke-width="1.2"/>
+        <path d="M36 74 L36 152 Q36 156 40 156 L46 156 Q50 156 50 152 L50 74 Z"
+          fill="#d6d3d1" stroke="#78716c" stroke-width="1.2"/>
+        <line x1="17" y1="78" x2="17" y2="150" stroke="#fafaf9" stroke-width="1" opacity="0.55"/>
+        <line x1="39" y1="78" x2="39" y2="150" stroke="#fafaf9" stroke-width="1" opacity="0.55"/>
+        <!-- Moisture sensing strips -->
+        <rect x="18" y="90" width="6" height="50" rx="1" fill="#a8a29e" opacity="0.7"/>
+        <rect x="40" y="90" width="6" height="50" rx="1" fill="#a8a29e" opacity="0.7"/>
+      </svg>
+    `;
+  }
+
+  function renderHcSr04SVG(def) {
+    const w = def.width;
+    const h = def.height;
+    return `
+      <svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">
+        <rect x="4" y="8" width="88" height="48" rx="4" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.4"/>
+        <!-- Transducers -->
+        <circle cx="28" cy="30" r="16" fill="#0f172a" stroke="#94a3b8" stroke-width="1.5"/>
+        <circle cx="28" cy="30" r="11" fill="#1e293b" stroke="#64748b" stroke-width="1"/>
+        <circle cx="28" cy="30" r="4" fill="#334155"/>
+        <circle cx="68" cy="30" r="16" fill="#0f172a" stroke="#94a3b8" stroke-width="1.5"/>
+        <circle cx="68" cy="30" r="11" fill="#1e293b" stroke="#64748b" stroke-width="1"/>
+        <circle cx="68" cy="30" r="4" fill="#334155"/>
+        <text x="48" y="50" text-anchor="middle" fill="#dbeafe" font-size="7"
+          font-family="Inter, sans-serif" font-weight="600">HC-SR04</text>
+        <!-- Pins -->
+        <line x1="18" y1="56" x2="18" y2="64" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round"/>
+        <line x1="38" y1="56" x2="38" y2="64" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round"/>
+        <line x1="58" y1="56" x2="58" y2="64" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round"/>
+        <line x1="78" y1="56" x2="78" y2="64" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="18" cy="64" r="3.5" fill="#f8fafc" stroke="#64748b" stroke-width="1"/>
+        <circle cx="38" cy="64" r="3.5" fill="#f8fafc" stroke="#64748b" stroke-width="1"/>
+        <circle cx="58" cy="64" r="3.5" fill="#f8fafc" stroke="#64748b" stroke-width="1"/>
+        <circle cx="78" cy="64" r="3.5" fill="#f8fafc" stroke="#64748b" stroke-width="1"/>
+        <text x="18" y="54" text-anchor="middle" fill="#bfdbfe" font-size="5" font-family="JetBrains Mono, monospace">VCC</text>
+        <text x="38" y="54" text-anchor="middle" fill="#bfdbfe" font-size="5" font-family="JetBrains Mono, monospace">TRIG</text>
+        <text x="58" y="54" text-anchor="middle" fill="#bfdbfe" font-size="5" font-family="JetBrains Mono, monospace">ECHO</text>
+        <text x="78" y="54" text-anchor="middle" fill="#bfdbfe" font-size="5" font-family="JetBrains Mono, monospace">GND</text>
+      </svg>
+    `;
+  }
+
+  function renderLdrSVG(def) {
+    const w = def.width;
+    const h = def.height;
+    return `
+      <svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">
+        <!-- Disc body -->
+        <circle cx="24" cy="22" r="16" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+        <circle cx="24" cy="22" r="12" fill="#fde68a" stroke="#d97706" stroke-width="1"/>
+        <!-- Grid lines (CdS look) -->
+        <path d="M14 16 L34 28 M14 22 L34 22 M14 28 L34 16" stroke="#92400e" stroke-width="1.2" fill="none"/>
+        <path d="M16 14 L16 30 M24 10 L24 34 M32 14 L32 30" stroke="#b45309" stroke-width="0.8" fill="none" opacity="0.5"/>
+        <!-- Legs -->
+        <line x1="16" y1="36" x2="16" y2="58" stroke="#94a3b8" stroke-width="2.4" stroke-linecap="round"/>
+        <line x1="32" y1="36" x2="32" y2="58" stroke="#94a3b8" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="16" cy="58" r="3.5" fill="#f8fafc" stroke="#64748b" stroke-width="1"/>
+        <circle cx="32" cy="58" r="3.5" fill="#f8fafc" stroke="#64748b" stroke-width="1"/>
+        <text x="16" y="50" text-anchor="middle" fill="#64748b" font-size="6" font-family="JetBrains Mono, monospace">A</text>
+        <text x="32" y="50" text-anchor="middle" fill="#64748b" font-size="6" font-family="JetBrains Mono, monospace">B</text>
+      </svg>
+    `;
+  }
+
+  function renderHcSr501SVG(def) {
+    const w = def.width;
+    const h = def.height;
+    return `
+      <svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">
+        <rect x="8" y="28" width="56" height="40" rx="3" fill="#334155" stroke="#0f172a" stroke-width="1.2"/>
+        <!-- Fresnel dome -->
+        <ellipse cx="36" cy="28" rx="22" ry="20" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+        <ellipse cx="36" cy="28" rx="16" ry="14" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.8"/>
+        <ellipse cx="36" cy="26" rx="8" ry="6" fill="#f1f5f9" opacity="0.9"/>
+        <text x="36" y="58" text-anchor="middle" fill="#e2e8f0" font-size="7"
+          font-family="Inter, sans-serif" font-weight="600">PIR</text>
+        <!-- Pins -->
+        <line x1="18" y1="68" x2="18" y2="80" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round"/>
+        <line x1="36" y1="68" x2="36" y2="80" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round"/>
+        <line x1="54" y1="68" x2="54" y2="80" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="18" cy="80" r="3.5" fill="#f8fafc" stroke="#64748b" stroke-width="1"/>
+        <circle cx="36" cy="80" r="3.5" fill="#f8fafc" stroke="#64748b" stroke-width="1"/>
+        <circle cx="54" cy="80" r="3.5" fill="#f8fafc" stroke="#64748b" stroke-width="1"/>
+        <text x="18" y="76" text-anchor="middle" fill="#94a3b8" font-size="5" font-family="JetBrains Mono, monospace">VCC</text>
+        <text x="36" y="76" text-anchor="middle" fill="#94a3b8" font-size="5" font-family="JetBrains Mono, monospace">OUT</text>
+        <text x="54" y="76" text-anchor="middle" fill="#94a3b8" font-size="5" font-family="JetBrains Mono, monospace">GND</text>
+      </svg>
+    `;
+  }
+
+  function renderIrObstacleSVG(def) {
+    const w = def.width;
+    const h = def.height;
+    return `
+      <svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">
+        <rect x="6" y="6" width="60" height="34" rx="3" fill="#1e293b" stroke="#0f172a" stroke-width="1.3"/>
+        <!-- IR emitter / receiver pair -->
+        <rect x="14" y="12" width="12" height="16" rx="2" fill="#0f172a" stroke="#64748b"/>
+        <circle cx="20" cy="20" r="3.5" fill="#ef4444" opacity="0.85"/>
+        <rect x="46" y="12" width="12" height="16" rx="2" fill="#0f172a" stroke="#64748b"/>
+        <circle cx="52" cy="20" r="3.5" fill="#22c55e" opacity="0.75"/>
+        <text x="36" y="34" text-anchor="middle" fill="#94a3b8" font-size="7"
+          font-family="Inter, sans-serif" font-weight="600">IR</text>
+        <!-- Pins -->
+        <line x1="16" y1="40" x2="16" y2="48" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round"/>
+        <line x1="36" y1="40" x2="36" y2="48" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round"/>
+        <line x1="56" y1="40" x2="56" y2="48" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="16" cy="48" r="3.5" fill="#f8fafc" stroke="#64748b" stroke-width="1"/>
+        <circle cx="36" cy="48" r="3.5" fill="#f8fafc" stroke="#64748b" stroke-width="1"/>
+        <circle cx="56" cy="48" r="3.5" fill="#f8fafc" stroke="#64748b" stroke-width="1"/>
+        <text x="16" y="38" text-anchor="middle" fill="#94a3b8" font-size="5" font-family="JetBrains Mono, monospace">VCC</text>
+        <text x="36" y="38" text-anchor="middle" fill="#94a3b8" font-size="5" font-family="JetBrains Mono, monospace">GND</text>
+        <text x="56" y="38" text-anchor="middle" fill="#94a3b8" font-size="5" font-family="JetBrains Mono, monospace">OUT</text>
+      </svg>
+    `;
+  }
+
+  function renderBmp280SVG(def) {
+    const w = def.width;
+    const h = def.height;
+    return `
+      <svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">
+        <rect x="4" y="4" width="56" height="28" rx="3" fill="#1e293b" stroke="#0f172a" stroke-width="1.3"/>
+        <rect x="12" y="10" width="18" height="14" rx="1.5" fill="#334155" stroke="#64748b"/>
+        <rect x="16" y="13" width="10" height="8" rx="1" fill="#0ea5e9" opacity="0.7"/>
+        <circle cx="42" cy="14" r="2.5" fill="#22c55e"/>
+        <text x="42" y="26" text-anchor="middle" fill="#94a3b8" font-size="6"
+          font-family="JetBrains Mono, monospace">BMP</text>
+        <!-- Pins -->
+        <line x1="10" y1="32" x2="10" y2="40" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+        <line x1="24" y1="32" x2="24" y2="40" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+        <line x1="38" y1="32" x2="38" y2="40" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+        <line x1="52" y1="32" x2="52" y2="40" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="10" cy="40" r="3.2" fill="#f8fafc" stroke="#64748b" stroke-width="1"/>
+        <circle cx="24" cy="40" r="3.2" fill="#f8fafc" stroke="#64748b" stroke-width="1"/>
+        <circle cx="38" cy="40" r="3.2" fill="#f8fafc" stroke="#64748b" stroke-width="1"/>
+        <circle cx="52" cy="40" r="3.2" fill="#f8fafc" stroke="#64748b" stroke-width="1"/>
+        <text x="10" y="30" text-anchor="middle" fill="#94a3b8" font-size="5" font-family="JetBrains Mono, monospace">VCC</text>
+        <text x="24" y="30" text-anchor="middle" fill="#94a3b8" font-size="5" font-family="JetBrains Mono, monospace">GND</text>
+        <text x="38" y="30" text-anchor="middle" fill="#94a3b8" font-size="5" font-family="JetBrains Mono, monospace">SCL</text>
+        <text x="52" y="30" text-anchor="middle" fill="#94a3b8" font-size="5" font-family="JetBrains Mono, monospace">SDA</text>
+      </svg>
+    `;
+  }
+
+
+  /** Attach interactive pin terminals for any definition that has pins. */
+  function attachPinTerminals(element, component, def) {
+    if (!def.pins || !def.pins.length) return;
+
+    const pinLayer = document.createElement('div');
+    pinLayer.className = 'pin-terminal-layer';
+    pinLayer.style.cssText = `position:absolute;left:0;top:0;width:${def.width}px;height:${def.height}px;pointer-events:none;`;
+
+    def.pins.forEach(pin => {
+      const terminal = document.createElement('button');
+      terminal.type = 'button';
+      terminal.className = 'pin-terminal';
+      terminal.dataset.componentId = component.id;
+      terminal.dataset.pinId = pin.id;
+      terminal.title = `${pin.label}: ${(pin.capabilities || []).join(', ')}`;
+      terminal.style.cssText = `
+        position:absolute;
+        left:${pin.x - 7}px;
+        top:${pin.y - 7}px;
+        width:14px;
+        height:14px;
+        border-radius:50%;
+        border:2px solid transparent;
+        background:transparent;
+        padding:0;
+        pointer-events:auto;
+        cursor:crosshair;
+        z-index:4;
+      `;
+      if (
+        state.selectedPin &&
+        state.selectedPin.componentId === component.id &&
+        state.selectedPin.pinId === pin.id
+      ) {
+        terminal.classList.add('selected');
+      }
+
+      terminal.addEventListener('pointerdown', event => {
+        event.preventDefault();
+        event.stopPropagation();
+
+        if (state.activeTool === 'wire') {
+          const world = getPinWorldPosition(component, pin);
+          if (!pointerOperation || pointerOperation.type !== 'drawing-wire') {
+            startWireDrawingAt(world, {
+              componentId: component.id,
+              pinId: pin.id
+            });
+          }
+          return;
+        }
+
+        setSelection(component.id, {
+          componentId: component.id,
+          pinId: pin.id
+        });
+      });
+
+      pinLayer.appendChild(terminal);
+    });
+
+    element.appendChild(pinLayer);
+  }
+
   function renderComponents() {
     componentsLayer.innerHTML = '';
 
@@ -751,9 +1226,17 @@
       const element = document.createElement('div');
       element.className = 'placed-component';
       if (def && def.category === 'board') element.classList.add('board-component');
+      if (def && def.category === 'sensor') element.classList.add('sensor-component');
       element.dataset.id = component.id;
       element.style.left = `${component.x}px`;
       element.style.top = `${component.y}px`;
+      // Lock layout size to definition so CSS rotation center matches
+      // getPinWorldPosition (def.width/2, def.height/2). Extra labels must
+      // not expand the box or wires will drift under rotation.
+      if (def && def.width && def.height) {
+        element.style.width = `${def.width}px`;
+        element.style.height = `${def.height}px`;
+      }
       element.style.transform = `rotate(${component.rotation}deg)`;
       element.style.transformOrigin = 'center center';
       element.style.zIndex = '3';
@@ -770,66 +1253,28 @@
         `;
       } else if (def && def.category === 'board') {
         element.innerHTML = renderBoardSVG(component, def);
-        // Overlay interactive pin terminals (HTML, for hit testing)
-        const pinLayer = document.createElement('div');
-        pinLayer.className = 'pin-terminal-layer';
-        pinLayer.style.cssText = `position:absolute;left:0;top:0;width:${def.width}px;height:${def.height}px;pointer-events:none;`;
-
-        def.pins.forEach(pin => {
-          const terminal = document.createElement('button');
-          terminal.type = 'button';
-          terminal.className = 'pin-terminal';
-          terminal.dataset.componentId = component.id;
-          terminal.dataset.pinId = pin.id;
-          terminal.title = `${pin.label}: ${(pin.capabilities || []).join(', ')}`;
-          terminal.style.cssText = `
-            position:absolute;
-            left:${pin.x - 7}px;
-            top:${pin.y - 7}px;
-            width:14px;
-            height:14px;
-            border-radius:50%;
-            border:2px solid transparent;
-            background:transparent;
-            padding:0;
-            pointer-events:auto;
-            cursor:crosshair;
-            z-index:4;
+        attachPinTerminals(element, component, def);
+      } else if (def && def.category === 'sensor') {
+        // Label is position:absolute (CSS) so it does not expand the def box.
+        const sensorRenderers = {
+          dht11: renderDht11SVG,
+          'soil-moisture': renderSoilMoistureSVG,
+          'hc-sr04': renderHcSr04SVG,
+          ldr: renderLdrSVG,
+          'hc-sr501': renderHcSr501SVG,
+          'ir-obstacle': renderIrObstacleSVG,
+          bmp280: renderBmp280SVG
+        };
+        const renderFn = sensorRenderers[component.type];
+        if (renderFn) {
+          element.innerHTML = `
+            ${renderFn(def)}
+            <span class="component-label">${escapeHTML(component.name)}</span>
           `;
-          if (
-            state.selectedPin &&
-            state.selectedPin.componentId === component.id &&
-            state.selectedPin.pinId === pin.id
-          ) {
-            terminal.classList.add('selected');
-          }
-
-          terminal.addEventListener('pointerdown', event => {
-            event.preventDefault();
-            event.stopPropagation();
-
-            if (state.activeTool === 'wire') {
-              // Start or finish wire at this pin
-              const world = getPinWorldPosition(component, pin);
-              if (!pointerOperation || pointerOperation.type !== 'drawing-wire') {
-                startWireDrawingAt(world, {
-                  componentId: component.id,
-                  pinId: pin.id
-                });
-              }
-              return;
-            }
-
-            setSelection(component.id, {
-              componentId: component.id,
-              pinId: pin.id
-            });
-          });
-
-          pinLayer.appendChild(terminal);
-        });
-
-        element.appendChild(pinLayer);
+        } else {
+          element.innerHTML = `<span class="component-label">${escapeHTML(component.name)}</span>`;
+        }
+        attachPinTerminals(element, component, def);
       } else {
         element.innerHTML = `<span class="component-label">${escapeHTML(component.name)}</span>`;
       }
@@ -1036,7 +1481,7 @@
       } else {
         const element = document.querySelector(`[data-id="${object.id}"]`);
         if (element) element.style.transform = `rotate(${rotation}deg)`;
-        if (isBoard(object)) {
+        if (hasPins(object)) {
           updateAttachedWires(object.id);
           renderWires();
         }
@@ -1045,7 +1490,7 @@
 
     slider.addEventListener('change', () => {
       if (isBreadboard) updateAttachedWires('breadboard');
-      else if (isBoard(object)) updateAttachedWires(object.id);
+      else if (hasPins(object)) updateAttachedWires(object.id);
       pushHistory();
       renderAll();
     });
@@ -1075,7 +1520,7 @@
           propertiesContent.appendChild(title);
           addStaticRow('Board', 'Breadboard');
           addStaticRow('Hole ID', escapeHTML(hole.id));
-          addStaticRow('Group', escapeHTML(hole.group));
+          addStaticRow('Strip', escapeHTML(hole.strip || '—'));
           addStaticRow('Node', escapeHTML(hole.nodeId));
           if (hole.column !== undefined) {
             addStaticRow('Column', String(hole.column + 1));
@@ -1190,6 +1635,40 @@
         return;
       }
 
+      if (def && def.category === 'sensor') {
+        addStaticRow('Model', escapeHTML(def.model || def.name));
+        addStaticRow('Sensor type', escapeHTML(def.sensorType || def.name));
+        addStaticRow('Voltage', escapeHTML(def.voltage || '—'));
+        if (def.measurements) {
+          addStaticRow('Measures', escapeHTML(def.measurements));
+        }
+        addStaticRow('Pins', String((def.pins || []).length));
+        addRotationControl(component);
+
+        const pinList = document.createElement('div');
+        pinList.className = 'prop-group';
+        pinList.innerHTML = '<div class="prop-group-title">Pin list</div>';
+        const list = document.createElement('div');
+        list.className = 'pin-list';
+        (def.pins || []).forEach(pin => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'pin-list-item';
+          btn.textContent = pin.label;
+          btn.title = (pin.capabilities || []).join(', ');
+          btn.addEventListener('click', () => {
+            setSelection(component.id, {
+              componentId: component.id,
+              pinId: pin.id
+            });
+          });
+          list.appendChild(btn);
+        });
+        pinList.appendChild(list);
+        propertiesContent.appendChild(pinList);
+        return;
+      }
+
       // LED / generic
       addPropertyInput('Name', component.name, value => {
         component.name = value;
@@ -1263,7 +1742,7 @@
       const component = getComponent(state.selectedId);
       if (!component) return;
       component.rotation = (component.rotation + 90) % 360;
-      if (isBoard(component)) updateAttachedWires(component.id);
+      if (hasPins(component)) updateAttachedWires(component.id);
     }
     pushHistory();
     renderAll();
@@ -1353,7 +1832,7 @@
         element.style.left = `${component.x}px`;
         element.style.top = `${component.y}px`;
       }
-      if (isBoard(component)) {
+      if (hasPins(component)) {
         updateAttachedWires(component.id);
         renderWires();
       }
