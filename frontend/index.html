@@ -90,7 +90,7 @@
           </div>
 
           <div class="category">
-            <button class="category-toggle open" data-category="leds">
+            <button class="category-toggle" data-category="leds">
               <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
               LEDs
             </button>
@@ -148,7 +148,126 @@
 
 
           <div class="category">
-            <button class="category-toggle open" data-category="microcontrollers">
+            <button class="category-toggle open" data-category="sensors">
+              <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+              Sensors
+            </button>
+            <div class="category-items">
+              <div class="component-card" draggable="true" data-type="dht11" data-name="DHT11 Temperature & Humidity Sensor">
+                <div class="component-preview">
+                  <svg width="40" height="48" viewBox="0 0 40 48">
+                    <rect x="6" y="2" width="28" height="36" rx="3" fill="#1e3a5f"/>
+                    <rect x="10" y="6" width="20" height="22" rx="2" fill="#3b82f6"/>
+                    <g stroke="#93c5fd" stroke-width="1" fill="none">
+                      <line x1="13" y1="10" x2="27" y2="10"/>
+                      <line x1="13" y1="14" x2="27" y2="14"/>
+                      <line x1="13" y1="18" x2="27" y2="18"/>
+                      <line x1="13" y1="22" x2="27" y2="22"/>
+                    </g>
+                    <line x1="12" y1="38" x2="12" y2="46" stroke="#94a3b8" stroke-width="1.5"/>
+                    <line x1="20" y1="38" x2="20" y2="46" stroke="#94a3b8" stroke-width="1.5"/>
+                    <line x1="28" y1="38" x2="28" y2="46" stroke="#94a3b8" stroke-width="1.5"/>
+                  </svg>
+                </div>
+                <div class="component-info">
+                  <span class="component-name">DHT11</span>
+                  <span class="component-desc">Temp &amp; humidity sensor</span>
+                </div>
+              </div>
+
+              <div class="component-card" draggable="true" data-type="soil-moisture" data-name="Soil Moisture Sensor">
+                <div class="component-preview">
+                  <svg width="36" height="48" viewBox="0 0 36 48">
+                    <circle cx="10" cy="3" r="1.8" fill="#e2e8f0" stroke="#64748b" stroke-width="0.6"/>
+                    <circle cx="18" cy="3" r="1.8" fill="#e2e8f0" stroke="#64748b" stroke-width="0.6"/>
+                    <circle cx="26" cy="3" r="1.8" fill="#e2e8f0" stroke="#64748b" stroke-width="0.6"/>
+                    <rect x="6" y="6" width="24" height="14" rx="2" fill="#166534" stroke="#14532d"/>
+                    <circle cx="24" cy="12" r="2" fill="#fbbf24"/>
+                    <rect x="10" y="20" width="6" height="26" rx="1.5" fill="#d6d3d1" stroke="#78716c"/>
+                    <rect x="20" y="20" width="6" height="26" rx="1.5" fill="#d6d3d1" stroke="#78716c"/>
+                  </svg>
+                </div>
+                <div class="component-info">
+                  <span class="component-name">Soil Moisture</span>
+                  <span class="component-desc">Capacitive, analog</span>
+                </div>
+              </div>
+
+              <div class="component-card" draggable="true" data-type="hc-sr04" data-name="HC-SR04 Ultrasonic Sensor">
+                <div class="component-preview">
+                  <svg width="48" height="32" viewBox="0 0 48 32">
+                    <rect x="2" y="4" width="44" height="24" rx="2" fill="#2563eb"/>
+                    <circle cx="16" cy="16" r="8" fill="#0f172a" stroke="#94a3b8"/>
+                    <circle cx="32" cy="16" r="8" fill="#0f172a" stroke="#94a3b8"/>
+                  </svg>
+                </div>
+                <div class="component-info">
+                  <span class="component-name">HC-SR04</span>
+                  <span class="component-desc">Ultrasonic distance</span>
+                </div>
+              </div>
+
+              <div class="component-card" draggable="true" data-type="ldr" data-name="LDR (Photoresistor)">
+                <div class="component-preview">
+                  <svg width="36" height="40" viewBox="0 0 36 40">
+                    <circle cx="18" cy="14" r="10" fill="#fde68a" stroke="#b45309"/>
+                    <path d="M10 10 L26 18 M10 14 L26 14 M10 18 L26 10" stroke="#92400e" stroke-width="1" fill="none"/>
+                    <line x1="12" y1="24" x2="12" y2="36" stroke="#94a3b8" stroke-width="2"/>
+                    <line x1="24" y1="24" x2="24" y2="36" stroke="#94a3b8" stroke-width="2"/>
+                  </svg>
+                </div>
+                <div class="component-info">
+                  <span class="component-name">LDR</span>
+                  <span class="component-desc">Light sensor</span>
+                </div>
+              </div>
+
+              <div class="component-card" draggable="true" data-type="hc-sr501" data-name="HC-SR501 PIR Motion Sensor">
+                <div class="component-preview">
+                  <svg width="40" height="40" viewBox="0 0 40 40">
+                    <rect x="6" y="18" width="28" height="16" rx="2" fill="#334155"/>
+                    <ellipse cx="20" cy="16" rx="12" ry="10" fill="#f8fafc" stroke="#94a3b8"/>
+                  </svg>
+                </div>
+                <div class="component-info">
+                  <span class="component-name">HC-SR501</span>
+                  <span class="component-desc">PIR motion</span>
+                </div>
+              </div>
+
+              <div class="component-card" draggable="true" data-type="ir-obstacle" data-name="IR Obstacle Avoidance Sensor">
+                <div class="component-preview">
+                  <svg width="40" height="32" viewBox="0 0 40 32">
+                    <rect x="4" y="4" width="32" height="18" rx="2" fill="#1e293b"/>
+                    <circle cx="12" cy="13" r="4" fill="#ef4444"/>
+                    <circle cx="28" cy="13" r="4" fill="#22c55e"/>
+                  </svg>
+                </div>
+                <div class="component-info">
+                  <span class="component-name">IR Obstacle</span>
+                  <span class="component-desc">Proximity digital</span>
+                </div>
+              </div>
+
+              <div class="component-card" draggable="true" data-type="bmp280" data-name="BMP280 Pressure Sensor">
+                <div class="component-preview">
+                  <svg width="40" height="28" viewBox="0 0 40 28">
+                    <rect x="4" y="2" width="32" height="16" rx="2" fill="#1e293b"/>
+                    <rect x="10" y="5" width="10" height="8" rx="1" fill="#0ea5e9" opacity="0.8"/>
+                    <circle cx="28" cy="8" r="2" fill="#22c55e"/>
+                  </svg>
+                </div>
+                <div class="component-info">
+                  <span class="component-name">BMP280</span>
+                  <span class="component-desc">Pressure + temp</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="category">
+            <button class="category-toggle" data-category="microcontrollers">
               <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
               Microcontrollers
             </button>
@@ -214,6 +333,7 @@
 
 
           <!-- Future categories placeholder -->
+
           <div class="category future">
             <button class="category-toggle" data-category="passive" disabled>
               <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
