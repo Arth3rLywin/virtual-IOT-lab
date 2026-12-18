@@ -345,6 +345,14 @@ html, body {
   justify-content: center;
   background: var(--bg-app);
   border-radius: var(--radius-sm);
+  overflow: visible;
+}
+
+.component-preview svg {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  flex-shrink: 0;
 }
 
 .component-info {
@@ -939,4 +947,40 @@ html, body {
   border-color: var(--accent);
   color: var(--accent);
   background: var(--accent-soft);
+}
+
+/* Breadboard hole terminals */
+.bb-hole-terminal:hover {
+  background: rgba(37, 99, 235, 0.3);
+  border-color: var(--accent);
+}
+
+.bb-hole-terminal.selected {
+  background: rgba(37, 99, 235, 0.45);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.35);
+}
+
+/* Pinned components: fixed size so rotation origin matches pin math */
+.placed-component.sensor-component,
+.placed-component.board-component {
+  position: absolute; /* already positioned via left/top; keep containing block */
+  box-sizing: border-box;
+  overflow: visible;
+}
+
+/*
+ * External name label must NOT participate in layout.
+ * Otherwise the .placed-component border box grows past def.height
+ * and CSS transform-origin:center no longer matches getPinWorldPosition.
+ */
+.placed-component.sensor-component .component-label {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  transform: translateX(-50%);
+  margin-top: 4px;
+  white-space: nowrap;
+  pointer-events: none;
+  display: block;
 }
