@@ -966,6 +966,64 @@ html, body {
   box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.35);
 }
 
+
+/* Breadboard visual improvements */
+
+.bb-power-rail {
+  fill: #f1f5f9;
+  stroke: #d5dce5;
+  stroke-width: 0.7;
+}
+
+.bb-rail-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.bb-column-label {
+  fill: #64748b;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  text-anchor: middle;
+  dominant-baseline: middle;
+  pointer-events: none;
+}
+
+.bb-row-label {
+  fill: #475569;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  text-anchor: middle;
+  dominant-baseline: middle;
+  pointer-events: none;
+}
+
+.bb-connection-guide {
+  stroke: #94a3b8;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  opacity: 0.2;
+  pointer-events: none;
+}
+
+/* Highlight all five holes sharing the selected electrical node */
+.bb-hole-mark.net-highlight {
+  fill: #f59e0b;
+  stroke: #d97706;
+  stroke-width: 1.8;
+  fill-opacity: 1;
+}
+
+.bb-hole-terminal.net-highlight {
+  background: rgba(245, 158, 11, 0.22) !important;
+  border-color: #d97706 !important;
+  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.15);
+}
+
+
 /* Pinned components: fixed size so rotation origin matches pin math */
 .placed-component.sensor-component,
 .placed-component.board-component {
@@ -974,11 +1032,6 @@ html, body {
   overflow: visible;
 }
 
-/*
- * External name label must NOT participate in layout.
- * Otherwise the .placed-component border box grows past def.height
- * and CSS transform-origin:center no longer matches getPinWorldPosition.
- */
 .placed-component.sensor-component .component-label {
   position: absolute;
   left: 50%;
