@@ -22,7 +22,7 @@ export const COMPONENT_DEFS = {
     height: 58,
     pins: [
       { id: 'ANODE', label: 'ANODE (+)', x: 14, y: 56, side: 'bottom', capabilities: ['digital', 'pwm'], notes: 'Positive leg (longer lead).' },
-      { id: 'CATHODE', label: 'CATHODE (-)', x: 26, y: 50, side: 'bottom', capabilities: ['gnd'], notes: 'Negative leg (shorter lead).' }
+      { id: 'CATHODE', label: 'CATHODE (-)', x: 27, y: 56, side: 'bottom', capabilities: ['gnd'], notes: 'Negative leg (shorter lead).' }
     ]
   },
   dht11: {
@@ -225,11 +225,11 @@ export const COMPONENT_DEFS = {
     name: 'Resistor',
     model: 'Axial Resistor (2-pin)',
     defaultResistance: 220,
-    width: 112,
+    width: 116,
     height: 36,
     pins: [
       { id: 'PIN_A', label: 'PIN_A', x: 6, y: 18, side: 'left', capabilities: ['passive', 'digital', 'analog', 'pwm', 'power_5v', 'power_3v3', 'gnd'] },
-      { id: 'PIN_B', label: 'PIN_B', x: 106, y: 18, side: 'right', capabilities: ['passive', 'digital', 'analog', 'pwm', 'power_5v', 'power_3v3', 'gnd'] }
+      { id: 'PIN_B', label: 'PIN_B', x: 110, y: 18, side: 'right', capabilities: ['passive', 'digital', 'analog', 'pwm', 'power_5v', 'power_3v3', 'gnd'] }
     ]
   }
 };
