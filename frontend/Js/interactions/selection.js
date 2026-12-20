@@ -4,6 +4,7 @@ import { getElectricalConnectivity, makeEndpointId } from '../circuit/connectivi
 import { updateAttachedWires } from '../circuit/wires.js';
 import { renderResistorSVG } from '../rendering/components.js';
 import { dom } from '../rendering/canvas.js';
+import { syncBreadboardPlacements } from '../circuit/placement.js';
 
 function normalizeAngle(deg) {
   const n = Number(deg);
@@ -46,10 +47,25 @@ function applyRotation(angle, hooks = {}, { commit = true, rebuildPanel = false 
 
   if (state.selectedId === 'breadboard' && state.hasBreadboard) {
     state.breadboardRotation = deg;
+
+    // Recalculate positions and rotations of inserted components.
+    syncBreadboardPlacements();
+
+    // Update wires attached to the breadboard and moved components.
     updateAttachedWires('breadboard');
+
+    const insertedComponentIds = new Set(
+      (state.insertions || []).map(item => item.componentId)
+    );
+
+    insertedComponentIds.forEach(componentId => {
+      updateAttachedWires(componentId);
+    });
+
   } else {
     const component = getComponent(state.selectedId);
     if (!component) return;
+
     component.rotation = deg;
     if (hasPins(component)) updateAttachedWires(component.id);
   }
