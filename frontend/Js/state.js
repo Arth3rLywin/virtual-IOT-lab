@@ -3,6 +3,7 @@ import { COMPONENT_DEFS, LED_COLOR_MAP } from './component-definitions.js';
 export const state = {
   components: [],
   wires: [],
+  insertions: [], 
   activeTool: null,
   selectedId: null,
   selectedPin: null,
@@ -47,6 +48,31 @@ export function hasPins(component) {
   return !!(def && Array.isArray(def.pins) && def.pins.length);
 }
 
+export function getInsertionsForComponent(componentId) {
+  return (state.insertions || []).filter(item => item.componentId === componentId);
+}
+
+export function getInsertion(componentId, pinId) {
+  return (state.insertions || []).find(
+    item => item.componentId === componentId && item.pinId === pinId
+  ) || null;
+}
+
+export function setInsertion(componentId, pinId, holeId) {
+  state.insertions = (state.insertions || []).filter(
+    item => !(item.componentId === componentId && item.pinId === pinId)
+  );
+  if (holeId) {
+    state.insertions.push({ componentId, pinId, holeId });
+  }
+}
+
+export function removeInsertionsForComponent(componentId) {
+  state.insertions = (state.insertions || []).filter(
+    item => item.componentId !== componentId
+  );
+}
+
 export function clamp(value, min, max) {
   return Math.max(min, Math.min(max, value));
 }
@@ -62,36 +88,6 @@ export function resolveColor(color) {
   if (color.startsWith('#')) return color;
   return LED_COLOR_MAP[color] || color;
 }
-
-// js/components-definitions
-//  JS 
-
-// js/interactions/drag-drop
-//  JS 
-
-// js/interactions/tools
-//  JS 
-
-// js/interactions/selection
-//  JS 
-
-// js/rendering/canvas
-//  JS 
-
-// js/rendering/components
-//  JS 
-
-// js/rendering/breadboard
-//  JS 
-
-// js/circuit/wires
-//  JS 
-
-// js/circuit/connectivity
-//  JS 
-
-// js/circuit/breadboard
-// import { state, getComponent, getDef, hasPins } from '../state.js';
 
 export const BREADBOARD_LAYOUT = {
   id: 'breadboard',
