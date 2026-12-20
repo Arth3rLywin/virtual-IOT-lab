@@ -1,3 +1,4 @@
+
 import { state } from '../state.js';
 import { COMPONENT_DEFS } from '../component-definitions.js';
 import { getBreadboardHoles } from './breadboard.js';
@@ -68,6 +69,18 @@ export function getElectricalConnectivity() {
     connectedWireIds.push(wire.id);
   });
 
+  const activeInsertions = [];
+  if (state.hasBreadboard && Array.isArray(state.insertions)) {
+    state.insertions.forEach(ins => {
+      if (!ins || !ins.componentId || !ins.pinId || !ins.holeId) return;
+      const pinId = makeEndpointId(ins.componentId, ins.pinId);
+      const holeId = makeEndpointId('breadboard', ins.holeId);
+      if (!endpoints.has(pinId) || !endpoints.has(holeId)) return;
+      union(pinId, holeId);
+      activeInsertions.push(ins);
+    });
+  }
+
   const nets = new Map();
   endpoints.forEach((ep, id) => {
     const root = find(id);
@@ -77,11 +90,14 @@ export function getElectricalConnectivity() {
 
   const endpointToNet = new Map();
   let netNumber = 1;
+
   nets.forEach(members => {
-    if (members.length < 2) return;
     const netId = `NET-${netNumber++}`;
-    members.forEach(ep => endpointToNet.set(ep.id, netId));
+
+    members.forEach(ep => {
+      endpointToNet.set(ep.id, netId);
+    });
   });
 
-  return { endpoints, nets, endpointToNet, connectedWireIds };
+  return { endpoints, nets, endpointToNet, connectedWireIds, activeInsertions };
 }
