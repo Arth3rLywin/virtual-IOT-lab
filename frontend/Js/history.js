@@ -4,6 +4,7 @@ export function pushHistory(hooks = {}) {
   const snapshot = JSON.stringify({
     components: state.components,
     wires: state.wires,
+    insertions: state.insertions || [],
     hasBreadboard: state.hasBreadboard,
     breadboardPos: state.breadboardPos,
     breadboardRotation: state.breadboardRotation,
@@ -21,6 +22,7 @@ export function restoreSnapshot(snapshot, hooks = {}) {
   const data = JSON.parse(snapshot);
   state.components = data.components || [];
   state.wires = data.wires || [];
+  state.insertions = data.insertions || [];
   state.hasBreadboard = data.hasBreadboard || false;
   state.breadboardPos = data.breadboardPos || { x: 80, y: 60 };
   state.breadboardRotation = data.breadboardRotation || 0;
