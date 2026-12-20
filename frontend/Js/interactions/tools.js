@@ -2,6 +2,7 @@ import { state, ui } from '../state.js';
 import { wirePathD, createWire } from '../circuit/wires.js';
 import { findNearestPin } from '../circuit/breadboard.js';
 import { dom, getWorkspacePoint } from '../rendering/canvas.js';
+import { validateCircuit } from '../circuit/validation.js';
 
 export function setActiveTool(tool) {
   state.activeTool = tool;
@@ -53,13 +54,46 @@ export function log(message, type = 'info') {
   output.scrollTop = output.scrollHeight;
 }
 
+
 export function runSimulation() {
+  if (state.simRunning) return;
+
+  const result = validateCircuit();
+
+  log(
+    `Circuit validation: ${result.summary.errors} error(s), ${result.summary.warnings} warning(s).`,
+    result.valid ? 'success' : 'error'
+  );
+
+  result.issues.forEach(issue => {
+    const prefix = issue.severity.toUpperCase();
+    log(`${prefix}: ${issue.message}`, issue.severity);
+  });
+
+  if (!result.valid) {
+    state.simRunning = false;
+
+    document.querySelector('#status-text').textContent = 'Validation failed';
+    document.querySelector('#btn-run').disabled = false;
+    document.querySelector('#btn-stop').disabled = true;
+
+    log('Simulation not started. Fix the circuit errors first.', 'error');
+    return;
+  }
+
   state.simRunning = true;
-  document.querySelector('#status-text').textContent = 'Running (visual preview only)';
+
+  document.querySelector('#status-text').textContent =
+    result.summary.warnings > 0
+      ? 'Running (with warnings)'
+      : 'Running (visual preview only)';
+
   document.querySelector('#btn-run').disabled = true;
   document.querySelector('#btn-stop').disabled = false;
-  log('Simulation started.', 'info');
+
+  log('Simulation started.', 'success');
 }
+
 
 export function stopSimulation() {
   state.simRunning = false;
