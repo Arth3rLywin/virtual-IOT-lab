@@ -5,6 +5,7 @@ import { updateAttachedWires } from '../circuit/wires.js';
 import { renderResistorSVG } from '../rendering/components.js';
 import { dom } from '../rendering/canvas.js';
 import { syncBreadboardPlacements } from '../circuit/placement.js';
+import { simulationState, setDigitalOutput } from '../simulation/simulation-state.js';
 
 function normalizeAngle(deg) {
   const n = Number(deg);
@@ -146,6 +147,79 @@ function addRotationControls(currentAngle, hooks = {}) {
   dom.propertiesContent.appendChild(group);
 }
 
+
+function addDigitalPinControls(component, definition) {
+  const digitalPins = (definition?.pins || []).filter(pin =>
+    pin.capabilities?.includes('digital')
+  );
+
+  if (!digitalPins.length) return;
+
+  const heading = document.createElement('div');
+  heading.className = 'prop-group';
+  heading.style.cssText =
+    'display:flex;flex-direction:column;gap:10px;margin-top:12px;';
+
+  const title = document.createElement('label');
+  title.className = 'prop-label';
+  title.textContent = 'Digital Pin Outputs';
+
+  heading.appendChild(title);
+
+  digitalPins.forEach(pin => {
+    const key = `${component.id}:${pin.id}`;
+
+    const row = document.createElement('div');
+    row.style.cssText =
+      'display:flex;align-items:center;justify-content:space-between;gap:12px;';
+
+    const label = document.createElement('span');
+    label.className = 'prop-label';
+    label.textContent = pin.label || pin.id;
+
+    const select = document.createElement('select');
+    select.style.maxWidth = '110px';
+
+    const isConfigured = simulationState.digitalOutputs.has(key);
+    const currentValue = simulationState.digitalOutputs.get(key);
+
+    const options = [
+      { value: 'input', text: 'INPUT' },
+      { value: 'low', text: 'LOW' },
+      { value: 'high', text: 'HIGH' }
+    ];
+
+    options.forEach(option => {
+      const element = document.createElement('option');
+      element.value = option.value;
+      element.textContent = option.text;
+      select.appendChild(element);
+    });
+
+    select.value = !isConfigured
+      ? 'input'
+      : currentValue === 1 ? 'high' : 'low';
+
+    select.addEventListener('change', () => {
+      if (select.value === 'input') {
+        simulationState.digitalOutputs.delete(key);
+      } else {
+        setDigitalOutput(
+          component.id,
+          pin.id,
+          select.value === 'high'
+        );
+      }
+    });
+
+    row.append(label, select);
+    heading.appendChild(row);
+  });
+
+  dom.propertiesContent.appendChild(heading);
+}
+
+
 export function updateProperties(hooks = {}) {
   dom.propertiesContent.innerHTML = '';
 
@@ -173,6 +247,13 @@ export function updateProperties(hooks = {}) {
     addStaticRow('Name', escapeHTML(component.name));
     addStaticRow('Type', escapeHTML(component.type));
     addRotationControls(component.rotation ?? 0, hooks);
+
+    if (
+      component.type === 'arduino-uno' ||
+      component.type === 'esp32-devkit'
+    ) {
+      addDigitalPinControls(component, def);
+    }
 
     if (component.type === 'resistor' || (def && def.category === 'passive')) {
       const ohms = component.resistance ?? (def && def.defaultResistance) ?? 220;

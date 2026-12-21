@@ -37,7 +37,7 @@ import {
 } from './tools.js';
 
 
-// ==================== PLACEMENT HELPERS ====================
+//  PLACEMENT HELPERS
 
 function isPointOnBreadboard(point) {
   if (!state.hasBreadboard) return false;
@@ -82,35 +82,22 @@ function getTerminalMidpoint(component) {
 
 function trySnapComponent(component) {
   if (!component || !state.hasBreadboard) {
-    console.log('[Snap] No component or breadboard');
     return false;
   }
 
-  const def = getDef(component.type);
   const midpoint = getTerminalMidpoint(component);
 
-  console.log('[Snap] Attempt:', {
-    type: component.type,
-    width: def?.width,
-    height: def?.height,
-    pins: def?.pins,
-    midpoint,
-    onBreadboard: midpoint ? isPointOnBreadboard(midpoint) : false,
-    existingInsertions: state.insertions
-  });
+  if (!midpoint) {
+    return false;
+  }
 
-  if (!midpoint || !isPointOnBreadboard(midpoint)) {
-    console.log('[Snap] Failed: midpoint outside breadboard');
+  // Only snap when the component's terminal midpoint
+  // is actually inside the breadboard.
+  if (!isPointOnBreadboard(midpoint)) {
     return false;
   }
 
   const placed = tryPlaceComponentOnBreadboard(component, midpoint);
-
-  console.log('[Snap] Placement result:', placed, {
-    position: { x: component.x, y: component.y },
-    rotation: component.rotation,
-    insertions: state.insertions
-  });
 
   if (placed) {
     updateAttachedWires(component.id);
@@ -120,7 +107,7 @@ function trySnapComponent(component) {
 }
 
 
-// ==================== ADD COMPONENT ====================
+//  ADD COMPONENT
 
 export function addComponent(type, options = {}, hooks = {}) {
   if (type === 'breadboard') {
@@ -172,7 +159,7 @@ export function addComponent(type, options = {}, hooks = {}) {
 }
 
 
-// ==================== LIBRARY DRAG AND DROP ====================
+//  LIBRARY DRAG AND DROP
 
 export function setupLibraryDrag(hooks = {}) {
   document.querySelectorAll('.component-card').forEach(card => {
@@ -244,7 +231,7 @@ export function setupLibraryDrag(hooks = {}) {
 }
 
 
-// ==================== POINTER HANDLERS ====================
+//  POINTER HANDLERS
 
 export function bindPointerHandlers(hooks = {}) {
   document.addEventListener('pointermove', event => {
@@ -383,7 +370,7 @@ export function bindPointerHandlers(hooks = {}) {
   });
 
 
-  // ==================== POINTER UP ====================
+  //  POINTER UP
 
   document.addEventListener('pointerup', event => {
     const op = ui.pointerOperation;
@@ -415,7 +402,7 @@ export function bindPointerHandlers(hooks = {}) {
   });
 
 
-  // ==================== POINTER CANCEL ====================
+  //  POINTER CANCEL
 
   document.addEventListener('pointercancel', () => {
     if (ui.wirePreview) {

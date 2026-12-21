@@ -42,9 +42,9 @@ function setupEvents() {
   document.querySelector('#btn-zoom-in').addEventListener('click', zoomIn);
   document.querySelector('#btn-zoom-out').addEventListener('click', zoomOut);
   document.querySelector('#btn-zoom-reset').addEventListener('click', resetZoom);
-  document.querySelector('#btn-run').addEventListener('click', runSimulation);
-  document.querySelector('#btn-stop').addEventListener('click', stopSimulation);
-  document.querySelector('#btn-reset').addEventListener('click', resetSimulation);
+  document.querySelector('#btn-run').addEventListener('click', () => runSimulation(hooks));
+  document.querySelector('#btn-stop').addEventListener('click', () => stopSimulation(hooks));
+  document.querySelector('#btn-reset').addEventListener('click', () => resetSimulation(hooks));
   document.querySelector('#btn-save').addEventListener('click', saveCircuit);
 
   dom.canvasContainer.addEventListener('pointerdown', event => {
