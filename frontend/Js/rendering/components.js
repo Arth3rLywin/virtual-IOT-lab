@@ -19,7 +19,7 @@ export function getResistorBands(resistance) {
 export function renderResistorSVG(component, def) {
   const bands = getResistorBands(component.resistance ?? def?.defaultResistance ?? 220);
   const gradId = `resBody-${component.id}`;
-  const w = def?.width || 112;
+  const w = def?.width || 116;
   const h = def?.height || 36;
   return `
     <svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">
@@ -31,14 +31,14 @@ export function renderResistorSVG(component, def) {
         </linearGradient>
       </defs>
       <line x1="6" y1="18" x2="28" y2="18" stroke="#94a3b8" stroke-width="2.6" stroke-linecap="round"/>
-      <line x1="84" y1="18" x2="106" y2="18" stroke="#94a3b8" stroke-width="2.6" stroke-linecap="round"/>
+      <line x1="84" y1="18" x2="110" y2="18" stroke="#94a3b8" stroke-width="2.6" stroke-linecap="round"/>
       <rect x="28" y="8" width="56" height="20" rx="7" fill="url(#${gradId})" stroke="#78350f" stroke-width="1.4"/>
       <rect x="36" y="8" width="5" height="20" fill="${bands[0]}"/>
       <rect x="46" y="8" width="5" height="20" fill="${bands[1]}"/>
       <rect x="56" y="8" width="5" height="20" fill="${bands[2]}"/>
       <rect x="70" y="8" width="4.5" height="20" fill="${bands[3]}"/>
       <circle cx="6" cy="18" r="3.8" fill="#f8fafc" stroke="#475569" stroke-width="1.2"/>
-      <circle cx="106" cy="18" r="3.8" fill="#f8fafc" stroke="#475569" stroke-width="1.2"/>
+      <circle cx="110" cy="18" r="3.8" fill="#f8fafc" stroke="#475569" stroke-width="1.2"/>
     </svg>
   `;
 }
@@ -55,7 +55,7 @@ export function renderLedSVG(color, id = 'default') {
         </radialGradient>
       </defs>
       <line x1="14" y1="29" x2="14" y2="56" stroke="#cbd5e1" stroke-width="2.2"/>
-      <line x1="26" y1="29" x2="26" y2="50" stroke="#94a3b8" stroke-width="2.2"/>
+      <line x1="27" y1="29" x2="27" y2="56" stroke="#94a3b8" stroke-width="2.2"/>
       <rect x="8" y="27" width="24" height="5" rx="2" fill="#e2e8f0" stroke="#64748b" stroke-width="1"/>
       <path class="led-body" d="M10 29 Q10 12 20 7 Q30 12 30 29 Z" fill="url(#${gradId})" stroke="${color}" stroke-width="1.5"/>
     </svg>

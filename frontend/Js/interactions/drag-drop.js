@@ -37,7 +37,7 @@ import {
 } from './tools.js';
 
 
-//  PLACEMENT HELPERS 
+// ==================== PLACEMENT HELPERS ====================
 
 function isPointOnBreadboard(point) {
   if (!state.hasBreadboard) return false;
@@ -120,7 +120,7 @@ function trySnapComponent(component) {
 }
 
 
-//  ADD COMPONENT 
+// ==================== ADD COMPONENT ====================
 
 export function addComponent(type, options = {}, hooks = {}) {
   if (type === 'breadboard') {
@@ -172,7 +172,7 @@ export function addComponent(type, options = {}, hooks = {}) {
 }
 
 
-//  LIBRARY DRAG AND DROP 
+// ==================== LIBRARY DRAG AND DROP ====================
 
 export function setupLibraryDrag(hooks = {}) {
   document.querySelectorAll('.component-card').forEach(card => {
@@ -244,7 +244,7 @@ export function setupLibraryDrag(hooks = {}) {
 }
 
 
-//  POINTER HANDLERS 
+// ==================== POINTER HANDLERS ====================
 
 export function bindPointerHandlers(hooks = {}) {
   document.addEventListener('pointermove', event => {
@@ -383,7 +383,7 @@ export function bindPointerHandlers(hooks = {}) {
   });
 
 
-  //  POINTER UP 
+  // ==================== POINTER UP ====================
 
   document.addEventListener('pointerup', event => {
     const op = ui.pointerOperation;
@@ -415,7 +415,7 @@ export function bindPointerHandlers(hooks = {}) {
   });
 
 
-  //  POINTER CANCEL 
+  // ==================== POINTER CANCEL ====================
 
   document.addEventListener('pointercancel', () => {
     if (ui.wirePreview) {

@@ -3,7 +3,7 @@ import { COMPONENT_DEFS, LED_COLOR_MAP } from './component-definitions.js';
 export const state = {
   components: [],
   wires: [],
-  insertions: [], 
+  insertions: [],
   activeTool: null,
   selectedId: null,
   selectedPin: null,

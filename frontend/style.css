@@ -1032,6 +1032,11 @@ html, body {
   overflow: visible;
 }
 
+/*
+ * External name label must NOT participate in layout.
+ * Otherwise the .placed-component border box grows past def.height
+ * and CSS transform-origin:center no longer matches getPinWorldPosition.
+ */
 .placed-component.sensor-component .component-label {
   position: absolute;
   left: 50%;
