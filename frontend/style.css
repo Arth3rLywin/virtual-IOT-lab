@@ -36,6 +36,36 @@
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 }
 
+/* ============================================
+   Dark Theme
+   ============================================ */
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-app: #0f172a;
+  --bg-panel: #1e293b;
+  --bg-workspace: #111827;
+  --bg-sidebar: #1e293b;
+
+  --border: #334155;
+  --border-strong: #475569;
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+
+  --accent: #3b82f6;
+  --accent-hover: #60a5fa;
+  --accent-soft: #1e3a5f;
+
+  --danger: #f87171;
+  --danger-soft: #451a1a;
+
+  --success: #4ade80;
+  --warning: #fbbf24;
+}
+
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -1027,16 +1057,12 @@ html, body {
 /* Pinned components: fixed size so rotation origin matches pin math */
 .placed-component.sensor-component,
 .placed-component.board-component {
-  position: absolute; /* already positioned via left/top; keep containing block */
+  position: absolute;
   box-sizing: border-box;
   overflow: visible;
 }
 
-/*
- * External name label must NOT participate in layout.
- * Otherwise the .placed-component border box grows past def.height
- * and CSS transform-origin:center no longer matches getPinWorldPosition.
- */
+
 .placed-component.sensor-component .component-label {
   position: absolute;
   left: 50%;

@@ -4,6 +4,7 @@ import { pushHistory, undo, redo } from './history.js';
 import { setSelection, updateProperties, updateSelectionActions, rotateSelected, deleteSelected } from './interactions/selection.js';
 import { setActiveTool, startWireDrawing, startWireDrawingAt, runSimulation, stopSimulation, resetSimulation, saveCircuit, log } from './interactions/tools.js';
 import { setupLibraryDrag, bindPointerHandlers } from './interactions/drag-drop.js';
+import { setupTheme } from './theme.js';
 
 const hooks = {
   pushHistory: () => pushHistory(hooks),
@@ -65,6 +66,7 @@ function setupEvents() {
 }
 
 function init() {
+  setupTheme();
   setupLibraryDrag(hooks);
   bindPointerHandlers(hooks);
   setupEvents();
